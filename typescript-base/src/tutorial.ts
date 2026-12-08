@@ -1,1 +1,106 @@
-console.log("tutorial");
+let randomName: string = "vik";
+randomName = randomName.toUpperCase();
+
+//number
+let age: number = 26;
+
+age = age + 20;
+
+//console.log(age);
+
+//boolean
+
+//let isLoggedIn: boolean = true;
+let isAdult: boolean = age >= 18;
+//console.log(isAdult);
+
+// ........................union type
+let tax: number | string = 10;
+
+tax = 100;
+//console.log(tax);
+
+let requestStatus: "pending" | "success" | "error" = "pending";
+
+requestStatus = "success";
+
+// .............................type any
+
+let notSure: any = 4;
+notSure = "any value is fine";
+notSure = false;
+
+//undefined and optional chaining
+
+const books = ["1984", "Brave New World", "Fahrenheit 451"];
+
+let foundBook: string | undefined;
+
+for (let book of books) {
+  if (book === "1983") {
+    foundBook = book;
+    foundBook = foundBook.toUpperCase();
+    break;
+  }
+}
+//console.log(foundBook?.length);
+
+//..............challenge
+
+let orderStatus: "processing" | "shipped" | "delivered" = "processing";
+
+orderStatus = "shipped";
+orderStatus = "delivered";
+
+//orderStatus='cancelled'
+
+let discount: number | string;
+discount = 20;
+discount = "20%";
+
+//.................................array of numbers and array of strings
+
+let prices: number[] = [100, 75, 50];
+
+//prices.push('hello')
+
+let fruit: string[] = ["apple", "orange"];
+
+fruit.push("kiwi");
+
+//   random array values
+
+let randomValues: [] = ["hello", 25];
+let emptyValues = ["string", 24]; // hover over the variable
+
+let array: (string | boolean)[] = ["apple", true];
+
+//......................objects
+
+//let car:{brand:string;year:number} = {brand:'toyota',year:2020,color:'blue'}
+let car: { brand: string; year: number } = { brand: "toyota", year: 2020 };
+
+car.brand = "ford";
+car.color = "blue";
+
+let book = { title: "book", cost: 20 };
+let pen = { title: "pen", cost: 10 };
+let notebook = { title: "notebook" };
+
+//let items:{title:string;cost:number}[] =[book,pen,notebook]
+
+let items: { title: string; cost?: number }[] = [book, pen, notebook];
+
+//objects continues
+
+let bike: { brand: string; year: number } = { brand: "yamaha", year: 2010 };
+
+let laptop: { brand: string; year: number } = { brand: "dell", year: 2020 };
+
+let product1 = { title: "shirt", price: 20 };
+let product2 = { title: "pants" };
+
+let products: { title: string; price?: number }[] = [product1, product2];
+products.push({ title: "shoes", price: 20 });
+
+//...............................functions
