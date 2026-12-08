@@ -104,3 +104,50 @@ let products: { title: string; price?: number }[] = [product1, product2];
 products.push({ title: "shoes", price: 20 });
 
 //...............................functions
+
+function sayHi(name: string) {
+  // console.log(`Hello there ${name}`);
+}
+
+sayHi("vik");
+//sayHi(25);
+
+// function return
+
+function calculateDiscount(price: number) {
+  const hasDiscount = true;
+  if (hasDiscount) {
+    return "Discount Applied";
+  }
+  return price * 0.9;
+}
+
+const finalPrice = calculateDiscount(200);
+
+///......................challenge
+
+let arr: string[] = ["vik", "kiv", "ramvi"];
+function checkName(name: string): boolean | undefined {
+  let newArr = new Set(arr);
+  if (newArr.has(name)) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+console.log(checkName("vi"));
+
+function checkAllNames(
+  array: string[],
+  namesToFind: string[],
+): boolean | undefined {
+  if (namesToFind.length === 0) {
+    // if the nameToFind is empty every method returns true,
+    //it is called as vacuous truth, because there are no counter examples to verify
+    return false;
+  }
+  return namesToFind.every((name) => array.includes(name));
+}
+
+console.log(checkAllNames(arr, ["vik"]));
