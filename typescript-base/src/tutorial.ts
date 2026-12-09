@@ -151,3 +151,69 @@ function checkAllNames(
 }
 
 console.log(checkAllNames(arr, ["vik"]));
+
+//...........Functions -Optional and Default Parameters
+
+function calculatePrice(price: number, discount?: number): number {
+  return price - (discount || 0);
+}
+
+let priceAfterDiscount = calculatePrice(100, 20);
+console.log(priceAfterDiscount);
+
+function calculateScore(
+  initialscore: number,
+  penalityPoints: number = 0,
+): number {
+  return initialscore - penalityPoints;
+}
+
+let scoreAfterPenality = calculateScore(100, 20);
+let scoreWithoutPenality = calculateScore(300);
+
+// .................................Function - rest parameter
+
+function sum(message: string, ...numbers: number[]): string {
+  const doubled = numbers.map((num) => num * 2);
+  console.log(doubled);
+
+  let total = numbers.reduce((acc, curr) => acc + curr, 0);
+
+  return `${message} ${total}`;
+}
+
+let result = sum("The total is:", 1, 2, 3, 4, 5);
+
+//   ...............function 'void' return type
+
+function logMessage(message: string): void {
+  console.log(message);
+  return "this value is ignored";
+}
+logMessage("Hello,Typescript");
+
+//...Functions - using union types as function parameters
+
+function processInput(input: string | number) {
+  if (typeof input === "number") {
+    console.log(input * 2);
+  } else {
+    console.log(input.toUpperCase());
+  }
+}
+
+processInput(10);
+processInput("hello");
+
+//..........Functions -Using Objects as Function Parameters
+function createEmployee({ id }: { id: number }): {
+  id: number;
+  isActive: boolean;
+} {
+  return { id, isActive: id % 2 === 0 };
+}
+
+const first = createEmployee({ id: 1 });
+const second = createEmployee({ id: 2 });
+
+//alternative
