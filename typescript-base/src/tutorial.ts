@@ -287,3 +287,29 @@ function setTheme(t: Theme) {
 }
 
 setTheme("dark");
+
+//..............challenge
+
+type Employee = { id: number; name: string; department: string };
+
+type Manager = { id: number; name: string; employees: Employee[] };
+
+type Staff = Employee | Manager;
+
+function printStaffDetails(staff: Staff) {
+  if ("employees" in staff) {
+    console.log(
+      `${staff.name} is a manager of ${staff.employees.length}employees`,
+    );
+  } else {
+    console.log(
+      `${staff.name} is an employee in the ${staff.department} department`,
+    );
+  }
+}
+
+const alice: Employee = { id: 1, name: "Alice", department: "Sales" };
+const steve: Employee = { id: 2, name: "steve", department: "HR" };
+const bob: Manager = { id: 3, name: "bob", employees: [alice, steve] };
+printStaffDetails(alice);
+printStaffDetails(bob);
