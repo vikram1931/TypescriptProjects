@@ -313,3 +313,15 @@ const steve: Employee = { id: 2, name: "steve", department: "HR" };
 const bob: Manager = { id: 3, name: "bob", employees: [alice, steve] };
 printStaffDetails(alice);
 printStaffDetails(bob);
+
+
+//..............Intersection Types
+
+type Book={id:number;name:string:price:number}
+ type DiscountedBook = Book & {discount:number }
+const book1:Book ={id:1,name:'how to cook a dragon', price:15}
+
+const book2:Book={id:2,name:'The secret life of unicorns',price:18}
+
+const discountedBook:DiscountedBook = {id:4,name:'ultimate guide',price:25,discount:0.15}
+
