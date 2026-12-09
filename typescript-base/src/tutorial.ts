@@ -217,3 +217,12 @@ const first = createEmployee({ id: 1 });
 const second = createEmployee({ id: 2 });
 
 //alternative
+
+function createStudent(student: { id: number; name: string }): void {
+  console.log(`welcome to the course ${student.name.toUpperCase()}`);
+}
+
+const newStudent = { id: 5, name: "anna" };
+createStudent(newStudent);
+
+//............... Excess Property checks
