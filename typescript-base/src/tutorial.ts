@@ -244,3 +244,46 @@ processData(10);
 
 processData("hello");
 processData("hello", { reverse: true });
+
+// .............Type ALias
+
+function createUser(user: { id: number; name: string; isActive: boolean }): {
+  id: number;
+  name: string;
+  isActive: boolean;
+} {
+  console.log(`Hello there ${user.name.toUpperCase()}`);
+  return user;
+}
+//////////
+
+type User = { id: number; name: string; isActive: boolean };
+
+const john: User = { id: 1, name: "john", isActive: true };
+
+const susan: User = { id: 1, name: "susan", isActive: false };
+
+function createUser1(user: User): User {
+  console.log(`Hello there ${user.name.toUpperCase()}`);
+  return user;
+}
+//.......................................
+type stringornumber = string | number;
+
+let value: stringornumber;
+
+value = "hello";
+value = 20;
+
+type Theme = "dark" | "light";
+
+let theme: Theme;
+theme = "dark";
+
+//function that accepts the theme
+
+function setTheme(t: Theme) {
+  theme = t;
+}
+
+setTheme("dark");
