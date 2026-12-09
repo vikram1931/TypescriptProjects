@@ -225,4 +225,22 @@ function createStudent(student: { id: number; name: string }): void {
 const newStudent = { id: 5, name: "anna" };
 createStudent(newStudent);
 
-//............... Excess Property checks
+//............... challenge
+
+function processData(
+  input: string | number,
+  config: { reverse: boolean } = { reverse: false },
+): number | string {
+  if (typeof input === "number") {
+    return input * input;
+  } else {
+    return config.reverse
+      ? input.toUpperCase().split("").reverse().join("")
+      : input.toUpperCase();
+  }
+}
+
+processData(10);
+
+processData("hello");
+processData("hello", { reverse: true });
