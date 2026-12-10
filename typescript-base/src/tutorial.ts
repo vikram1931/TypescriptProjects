@@ -325,3 +325,13 @@ const book2:Book={id:2,name:'The secret life of unicorns',price:18}
 
 const discountedBook:DiscountedBook = {id:4,name:'ultimate guide',price:25,discount:0.15}
 
+//......................Type Alias - computed properties
+
+const propName = 'age'
+
+type Animal = {
+
+  [propName] : number
+}
+
+let tiger:Animal = {[propName]: 5}
