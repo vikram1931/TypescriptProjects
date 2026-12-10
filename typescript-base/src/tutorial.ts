@@ -359,3 +359,38 @@ const deepWork:Book1 = {
 
 }
 //deepWork.isbn = 4
+
+
+//.............Interface -Methods
+
+interface Book2{
+
+  readonly isbn:number;
+  title:string;
+  author:string;
+  genre?:string;
+   printAuthor():void;
+   printTitle(message:string):string
+}
+
+
+const deepWork1:Book2 = {
+
+  isbn:779998098,
+  title:'Deep work',
+  author:'cal newport',
+  genre:'self-help',
+  printAuthor(){
+
+    console.log(this.author)
+  },
+
+  printTitle(message){
+
+    return `${this.title} ${message}`
+  }
+}
+
+deepWork1.printAuthor()
+
+const result1 = deepWork1.printTitle('this is an awesome book')
