@@ -335,3 +335,27 @@ type Animal = {
 }
 
 let tiger:Animal = {[propName]: 5}
+
+
+//............Interface -Fundamentals
+
+interface Book1{
+
+ readonly isbn:number;
+  title:string;
+  author:string;
+  genre?:string
+}
+
+
+
+const deepWork:Book1 = {
+
+  isbn:123,
+  title:'deep work',
+  author:'cal newport',
+ // genre:'self-help',  still works because it is set to optional
+  //price:100
+
+}
+//deepWork.isbn = 4
