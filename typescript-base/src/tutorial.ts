@@ -467,7 +467,7 @@ const laptop1:Computer ={
 id:1,
 brand:'hp',
 ram:8,
-upgradeRam(amount:number){
+upgradeRam(amount){
 
   this.ram +=amount;
   return this.ram
@@ -476,3 +476,89 @@ upgradeRam(amount:number){
 laptop1.storage = 256; // assigning value to optional
 console.log(laptop1.upgradeRam(8)) // upgrades RAM by 4gb
 console.log(laptop1)
+
+
+//.................Interface -Merging,Extend,TypeGuard
+
+interface Person{
+name:string;
+getDetails():string;
+
+}
+
+interface DogOwner{
+
+  dogName:string;
+  getDogDetails():string;
+}
+
+
+//merging interface
+
+interface Person{
+
+  age:number;
+}
+
+//usage
+
+const person:Person={
+
+  name:'John',
+  age:30,
+  getDetails(){
+
+    return `Name:${this.name}, Age:${this.age}`
+  }
+
+}
+
+//..............Extending the interface
+
+
+interface Employee1 extends Person{
+
+  employeeId:number;
+}
+
+const employee:Employee1={
+
+  name:'jane',
+  age:28,
+  employeeId:123,
+  getDetails(){
+
+    return `Name:${this.name},Age: ${this.age},EmployeeID:${this.employeeId}`
+  }
+}
+
+
+// ................interface multiple inheritance
+
+interface Manager1 extends  Person, DogOwner{
+
+  managePeople():void;
+
+
+}
+
+const manager1:Manager1={
+
+name:'bob',
+age:35,
+dogName:'rex',
+getDetails(){
+
+  return `Name:${this.name}, Age: ${this.age}`
+},
+
+getDogDetails(){
+
+  return `Dog name:${this.dogName}`
+},
+managePeople(){
+
+  console.log('managing people')
+}
+
+}
