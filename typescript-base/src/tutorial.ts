@@ -449,3 +449,30 @@ printSomething1(someValue){
 console.log(deepworking.printSomething1(34))
 
 
+//..................................challenge
+
+interface Computer{
+
+readonly id:number;
+brand:string;
+ram:number;
+storage?:number;
+
+upgradeRam:(increase:number)=>number;
+
+}
+
+const laptop1:Computer ={
+
+id:1,
+brand:'hp',
+ram:8,
+upgradeRam(amount:number){
+
+  this.ram +=amount;
+  return this.ram
+}
+}
+laptop1.storage = 256; // assigning value to optional
+console.log(laptop1.upgradeRam(8)) // upgrades RAM by 4gb
+console.log(laptop1)
