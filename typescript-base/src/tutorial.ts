@@ -371,6 +371,7 @@ interface Book2{
   genre?:string;
    printAuthor():void;
    printTitle(message:string):string
+  
 }
 
 
@@ -394,3 +395,57 @@ const deepWork1:Book2 = {
 deepWork1.printAuthor()
 
 const result1 = deepWork1.printTitle('this is an awesome book')
+
+
+//..........Interface-Methods (More options)
+
+interface Book3{
+
+  readonly isbn:number;
+  title:string;
+  author:string;
+  genre?:string;
+
+  //method
+  printAuthor():void;
+  printTitle(message:string):string;
+  printSomething1:(someValue:number)=>number
+}
+
+
+const deepworking:Book3={
+
+isbn:123,
+title:'deep work',
+author:'cal newport',
+genre:'self-help',
+printAuthor(){
+
+  console.log(this.author)
+},
+printTitle(message){
+return `${this.title} ${message}`
+},
+// first option
+/*
+printSomething1:function(someValue){
+  return someValue;
+}*/
+//second option
+/*
+printSomething1:(someValue)=>{
+
+  console.log(deepworking.author)
+return someValue
+
+}*/
+//third option
+
+printSomething1(someValue){
+  return someValue
+}
+
+}
+console.log(deepworking.printSomething1(34))
+
+
