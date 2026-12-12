@@ -562,3 +562,62 @@ managePeople(){
 }
 
 }
+
+
+//......................challenge
+
+ interface Person3{
+
+  name3:string
+ }
+interface DogOwner3 extends Person3{
+
+dogName:string
+}
+
+interface Manager3 extends Person3{
+
+  managePeople():void,
+  delegateTasks():void,
+
+}
+
+function getEmployee1():Person3 | DogOwner3 | Manager3 {
+
+    const random = Math.random();
+
+    if(random < 0.33){
+
+      return name3:'john'
+    }
+    else if( random < 0.66){
+
+      return {
+        name3:'sarah',
+        dogName:'rex'
+      }
+    }
+    else {
+
+      return {
+
+        name3:'bob',
+        managePeople:()=> console.log('managing people...'),
+        delegateTasks:()=> console.log('Delegating tasks..')
+      }
+    }
+}
+const employee3 :Person3 | DogOwner3 | Manager3 = getEmployee1()
+
+console.log(employee3)
+//....................challenge part2
+
+function isManager(obj: Person3 | DogOwner3 | Manager3):obj is Manager3{
+
+return 'managePeople' in obj
+}
+
+if(isManager(employee3)){
+
+  employee3.delegateTasks();
+}
