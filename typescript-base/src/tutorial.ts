@@ -621,3 +621,9 @@ if(isManager(employee3)){
 
   employee3.delegateTasks();
 }
+
+//......................Tuples
+
+
+
+
