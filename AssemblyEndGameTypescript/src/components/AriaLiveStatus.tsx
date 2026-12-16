@@ -12,7 +12,7 @@ export default function AriaLiveStatus({
   lastGuessedLetter,
   guessedLetters,
   numGuessesLeft,
-}: GuessLettersProps) {
+}: GuessLettersProps): JSX.Element {
   return (
     <section className="sr-only" aria-live="polite" role="status">
       <p>
