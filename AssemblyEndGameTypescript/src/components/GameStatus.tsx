@@ -2,20 +2,22 @@ import clsx from "clsx";
 import { getFarewellText } from "../utils";
 import { languages } from "../languages";
 import type { JSX } from "react";
+
+type GameStatusProps = {
+  readonly isGameWon: boolean;
+  readonly isGameLost: boolean;
+  readonly isGameOver: boolean;
+  readonly isLastGuessIncorrect: boolean;
+  readonly wrongGuessCount: number;
+};
 export default function GameStatus({
   isGameWon,
   isGameLost,
   isGameOver,
   isLastGuessIncorrect,
   wrongGuessCount,
-}: {
-  readonly isGameWon: boolean;
-  readonly isGameLost: boolean;
-  readonly isGameOver: boolean;
-  readonly isLastGuessIncorrect: boolean;
-  readonly wrongGuessCount: number;
-}): JSX.Element {
-  const gameStatusClass = clsx("game-status", {
+}: GameStatusProps): JSX.Element {
+  const gameStatusClass: string = clsx("game-status", {
     won: isGameWon,
     lost: isGameLost,
     farewell: !isGameOver && isLastGuessIncorrect,
