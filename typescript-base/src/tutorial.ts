@@ -625,5 +625,52 @@ if(isManager(employee3)){
 //......................Tuples
 
 
+let person3:[string,number]= ['john',25]
+
+let date: readonly[number,number,number]=[12,17,2001];
+
+//here if we try to push values in to date variable, it adds as many as
+//possible, that shouldnt be the case. so we mention readonly to avoid adding
+// we can use the optional parameters as well
+date.push(34)
+
+function getPerson():[string,number]{
+
+  return ['john',25]
+}
 
 
+let randomPerson = getPerson()
+
+console.log(randomPerson[0])
+console.log(randomPerson[1])
+
+
+let susant:[string,number?] =['susan']
+
+//// ENUMS..............................
+
+// ENUM is a fixed list of choices
+//E-Every-Name-Unlocks-Meaning
+//eg:low,high medium   2) north,east, west, south
+//3) red,green,yellow
+
+enum ServerResponseStatus{
+
+  Success,
+  Error 
+}
+//modern typescript is moving toward union types and as const objects
+//instead of this we can use type alias or const objects
+
+
+const ServerResponseStatus1 ={
+
+  Success:'success',
+  Error:'error'
+} as const;
+
+type status = 'success' |'error'
+
+
+type fiendly;
