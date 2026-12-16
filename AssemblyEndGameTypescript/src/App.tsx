@@ -12,17 +12,17 @@ export default function AssemblyEndgame() {
   const [guessedLetters, setGuessedLetters] = useState<string[]>([]);
 
   // Derived values
-  const numGuessesLeft = languages.length - 1;
-  const wrongGuessCount = guessedLetters.filter(
+  const numGuessesLeft: number = languages.length - 1;
+  const wrongGuessCount: number = guessedLetters.filter(
     (letter) => !currentWord.includes(letter),
   ).length;
-  const isGameWon = currentWord
+  const isGameWon: boolean = currentWord
     .split("")
     .every((letter) => guessedLetters.includes(letter));
-  const isGameLost = wrongGuessCount >= numGuessesLeft;
-  const isGameOver = isGameWon || isGameLost;
-  const lastGuessedLetter = guessedLetters[guessedLetters.length - 1];
-  const isLastGuessIncorrect =
+  const isGameLost: boolean = wrongGuessCount >= numGuessesLeft;
+  const isGameOver: boolean = isGameWon || isGameLost;
+  const lastGuessedLetter: string = guessedLetters[guessedLetters.length - 1];
+  const isLastGuessIncorrect: boolean | "" =
     lastGuessedLetter && !currentWord.includes(lastGuessedLetter);
 
   // Static values
