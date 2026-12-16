@@ -1,46 +1,43 @@
-import { clsx } from "clsx"
-import type {JSX} from 'react'
+import { clsx } from "clsx";
+import type { JSX } from "react";
 
-type KeyboardProps {
-alphabet:string;
-guessedLetters:string[];
-currentWord:String;
-isGameOver:boolean;
-addGuessedLetter:(letter:string) => void;
-}
+type KeyboardProps = {
+  readonly alphabet: string;
+  readonly guessedLetters: string[];
+  readonly currentWord: string;
+  readonly isGameOver: boolean;
+  readonly addGuessedLetter: (letter: string) => void;
+};
 export default function Keyboard({
-                                     alphabet,
-                                     guessedLetters,
-                                     currentWord,
-                                     isGameOver,
-                                     addGuessedLetter
-                                 }:KeyboardProps):JSX.Element {
-    const keyboardElements:JSX.Element[] = alphabet.split("").map((letter:string):JSX.Element => {
-        const isGuessed:boolean = guessedLetters.includes(letter)
-        const isCorrect:boolean = isGuessed && currentWord.includes(letter)
-        const isWrong:boolean = isGuessed && !currentWord.includes(letter)
-        const className:string = clsx({
-            correct: isCorrect,
-            wrong: isWrong
-        })
+  alphabet,
+  guessedLetters,
+  currentWord,
+  isGameOver,
+  addGuessedLetter,
+}: KeyboardProps): JSX.Element {
+  const keyboardElements: JSX.Element[] = alphabet
+    .split("")
+    .map((letter: string): JSX.Element => {
+      const isGuessed: boolean = guessedLetters.includes(letter);
+      const isCorrect: boolean = isGuessed && currentWord.includes(letter);
+      const isWrong: boolean = isGuessed && !currentWord.includes(letter);
+      const className: string = clsx({
+        correct: isCorrect,
+        wrong: isWrong,
+      });
 
-        return (
-            <button
-                className={className}
-                key={letter}
-                disabled={isGameOver}
-                aria-disabled={isGuessed}
-                aria-label={`Letter ${letter}`}
-                onClick={() => addGuessedLetter(letter)}
-            >
-                {letter.toUpperCase()}
-            </button>
-        )
-    })
+      return (
+        <button
+          className={className}
+          key={letter}
+          disabled={isGameOver}
+          aria-disabled={isGuessed}
+          aria-label={`Letter ${letter}`}
+          onClick={() => addGuessedLetter(letter)}>
+          {letter.toUpperCase()}
+        </button>
+      );
+    });
 
-    return (
-        <section className="keyboard">
-            {keyboardElements}
-        </section>
-    )
+  return <section className="keyboard">{keyboardElements}</section>;
 }
